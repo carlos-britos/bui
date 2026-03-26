@@ -1,0 +1,110 @@
+// ========================================
+// PAGE USERS
+// ========================================
+
+@use '../abstracts' as *;
+
+.page-users {
+  padding: space(6);
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+  padding-bottom: space(24); // Space for FAB
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+
+  @include respond-to(md) {
+    padding: space(8);
+    padding-bottom: space(24);
+  }
+
+  // Content with all sections
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: space(8);
+  }
+
+  // Section (each user group)
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: space(3);
+  }
+
+  &__section-header {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+  }
+
+  &__section-icon {
+    display: flex;
+    align-items: center;
+    color: color(primary, 600);
+
+    &--warning {
+      color: color(warning, 600);
+    }
+  }
+
+  &__section-title {
+    @include text(h5, semibold);
+    color: color(text, primary);
+    margin: 0;
+  }
+
+  &__section-card {
+    overflow: hidden;
+  }
+
+  // Content-specific styles
+  &__email {
+    @include text(body2, regular);
+    color: color(text, primary);
+  }
+
+  &__company {
+    @include text(body2, regular);
+    color: color(text, primary);
+  }
+
+  &__no-company {
+    @include text(body2, regular);
+    color: color(text, tertiary);
+    font-style: italic;
+  }
+
+  &__fullname {
+    @include text(body2, regular);
+    color: color(text, primary);
+  }
+
+  &__connection {
+    @include text(body2, regular);
+    font-family: $fontfamily-highlight;
+    color: color(text, secondary);
+  }
+
+  &__no-connection {
+    @include text(caption, regular);
+    color: color(text, tertiary);
+    font-style: italic;
+  }
+
+  // Empty State
+  &__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: space(8) space(6);
+  }
+
+  &__empty-text {
+    @include text(body2, regular);
+    color: color(text, tertiary);
+    margin: 0;
+    font-style: italic;
+  }
+}

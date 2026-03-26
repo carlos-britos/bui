@@ -1,0 +1,256 @@
+// ========================================
+// PAGE PRODUCTS
+// ========================================
+
+@use '../abstracts' as *;
+
+.page-products {
+  padding: space(6);
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+  padding-bottom: space(24); // Space for FAB
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+
+  @include respond-to(md) {
+    padding: space(8);
+    padding-bottom: space(24);
+  }
+
+  // Products List Card
+  &__list {
+    overflow: hidden;
+  }
+
+  // Products table overrides
+  &__table {
+    user-select: none;
+  }
+
+  // Column-specific overrides
+  &__th--grip {
+    width: 56px;
+    padding-left: space(4);
+    padding-right: 0;
+  }
+
+  &__th--stock {
+    padding-right: space(6);
+  }
+
+  &__td--grip {
+    width: 56px;
+    padding-left: space(4);
+    padding-right: 0;
+  }
+
+  &__td--stock {
+    padding-right: space(6);
+  }
+
+  // DnD: Placeholder (fila original mientras se arrastra)
+  &__row--placeholder {
+    background-color: color(primary, 50);
+
+    td {
+      border-bottom-color: color(primary, 100);
+    }
+  }
+
+  // DnD: Overlay (elemento que sigue al cursor durante el drag)
+  &__row-overlay {
+    display: flex;
+    align-items: center;
+    padding: space(2) space(4);
+    background-color: color(white, default);
+    border-radius: radius(3);
+    box-shadow: elevation(4);
+    transform: scale(1.02);
+    cursor: grabbing;
+    min-width: 600px;
+  }
+
+  &__overlay-grip {
+    width: 56px;
+    padding-right: space(2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: color(neutral, 400);
+  }
+
+  &__overlay-product {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    min-width: 280px;
+  }
+
+  &__overlay-category {
+    width: 180px;
+    padding: 0 space(4);
+    text-align: center;
+  }
+
+  &__overlay-stock {
+    width: 120px;
+    text-align: right;
+    padding-right: space(6);
+  }
+
+  // Grip button
+  &__grip-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: radius(2);
+    cursor: grab;
+    @include transition((color, background-color), 0.15s, ease);
+
+    &:hover {
+      background-color: color(neutral, 100);
+
+      .page-products__grip-icon {
+        color: color(neutral, 600);
+      }
+    }
+
+    &:focus {
+      outline: none;
+      background-color: color(primary, 50);
+
+      .page-products__grip-icon {
+        color: color(primary, 500);
+      }
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  &__grip-icon {
+    color: color(neutral, 300);
+    @include transition(color, 0.15s, ease);
+  }
+
+  // Content-specific styles
+  &__product-info {
+    display: flex;
+    align-items: center;
+    gap: space(4);
+  }
+
+  &__product-image {
+    width: 48px;
+    height: 48px;
+    border-radius: radius(2);
+    background: linear-gradient(135deg, color(neutral, 50) 0%, color(neutral, 100) 100%);
+    overflow: hidden;
+    flex-shrink: 0;
+    @include flex-center;
+    @include transition((transform, box-shadow), 0.2s, ease);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: space(1);
+    }
+  }
+
+  &__product-details {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+  }
+
+  &__product-name {
+    @include text(body1, medium);
+    color: color(text, primary);
+    @include transition(color, 0.2s, ease);
+  }
+
+  // Product Tags
+  &__product-tags {
+    display: flex;
+    gap: space(1);
+    flex-wrap: wrap;
+    margin-top: space(1);
+  }
+
+  &__tag {
+    @include text(overline, medium);
+    padding: 1px space(2);
+    border-radius: radius(250);
+    background-color: color(info, 50);
+    color: color(info, 700);
+    border: 1px solid color(info, 200);
+  }
+
+  // Stock Indicator
+  &__stock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  &__stock-value {
+    @include text(body1, semibold);
+    font-family: $fontfamily-highlight;
+  }
+
+  &__stock-ordered {
+    display: none;
+    align-items: center;
+    gap: space(1);
+    width: max-content;
+    @include text(caption, regular);
+    color: color(warning, 600);
+
+    svg {
+      color: color(warning, 500);
+      flex-shrink: 0;
+    }
+  }
+
+  // Hover effects on clickable rows
+  .table__row--clickable:hover {
+    .page-products__product-image {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .page-products__product-name {
+      color: color(primary, 700);
+    }
+  }
+
+  // Products table: smaller row padding
+  .table__td {
+    padding-top: space(2);
+    padding-bottom: space(2);
+  }
+
+  // Admin-only product indicator
+  &__product-name--admin-only {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+  }
+
+  &__admin-lock {
+    color: color(warning, 500);
+    flex-shrink: 0;
+  }
+
+}

@@ -1,0 +1,905 @@
+// ========================================
+// PAGE PRODUCT DETAIL
+// ========================================
+
+@use '../abstracts' as *;
+
+.product-detail {
+  padding: space(6);
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  padding-bottom: space(6);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+
+  &--with-stockbar {
+    padding-bottom: space(24);
+
+    @include respond-to(md) {
+      padding-bottom: space(24);
+    }
+  }
+
+  @include respond-to(md) {
+    padding: space(6) space(8);
+  }
+
+  // ---- Top bar ----
+  &__top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  // ---- Card 1: Identity ----
+  &__identity-body {
+    padding: space(5);
+  }
+
+  &__identity-layout {
+    display: flex;
+    flex-direction: column;
+    gap: space(5);
+
+    @include respond-to(md) {
+      flex-direction: row;
+      gap: space(6);
+    }
+  }
+
+  &__image-column {
+    display: flex;
+    flex-direction: column;
+    gap: space(3);
+    align-items: center;
+    flex-shrink: 0;
+
+    @include respond-to(md) {
+      width: 300px;
+    }
+  }
+
+  &__main-image {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1;
+    border-radius: radius(3);
+    background: linear-gradient(135deg, color(neutral, 50) 0%, color(neutral, 100) 100%);
+    overflow: hidden;
+    cursor: pointer;
+    @include flex-center;
+    @include transition(transform, 0.15s, ease);
+
+    &:hover {
+      transform: scale(1.02);
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: space(3);
+    }
+  }
+
+  &__thumb-strip {
+    display: flex;
+    gap: space(2);
+    justify-content: center;
+  }
+
+  &__thumb {
+    width: 56px;
+    height: 56px;
+    border-radius: radius(2);
+    border: 2px solid color(borders, default);
+    background-color: color(neutral, 50);
+    overflow: hidden;
+    cursor: pointer;
+    @include flex-center;
+    @include transition((border-color, box-shadow), 0.15s, ease);
+    padding: 0;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 2px;
+    }
+
+    &:hover {
+      border-color: color(primary, 300);
+    }
+
+    &--active {
+      border-color: color(primary, 500);
+      box-shadow: 0 0 0 2px color(primary, 200);
+    }
+
+    &--more {
+      @include text(caption, semibold);
+      color: color(text, secondary);
+      background-color: color(neutral, 100);
+      border-style: dashed;
+
+      &:hover {
+        color: color(primary, 600);
+        border-color: color(primary, 300);
+      }
+    }
+  }
+
+  &__info-column {
+    display: flex;
+    flex-direction: column;
+    gap: space(3);
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    @include text(h5, semibold);
+    color: color(text, primary);
+    margin: 0;
+
+    &--editable {
+      cursor: pointer;
+      border-radius: radius(2);
+      @include transition((background-color, color), 0.15s, ease);
+
+      &:hover {
+        background-color: color(primary, 50);
+        color: color(primary, 700);
+      }
+    }
+  }
+
+  &__name-row {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    flex-wrap: wrap;
+  }
+
+  &__name-input {
+    .input-field__input {
+      @include text(h5, semibold);
+      color: color(text, primary);
+    }
+  }
+
+  &__tag-inline {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__category-row {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+  }
+
+  &__category-select {
+    width: 180px;
+  }
+
+  &__category-text {
+    @include text(body2, medium);
+    color: color(text, secondary);
+
+    &--editable {
+      cursor: pointer;
+      border-radius: radius(1);
+      @include transition((color, background-color), 0.15s, ease);
+
+      &:hover {
+        color: color(primary, 700);
+        background-color: color(primary, 50);
+      }
+    }
+  }
+
+  &__detail-sections {
+    display: flex;
+    flex-direction: column;
+    gap: space(6);
+    margin-top: space(2);
+  }
+
+  &__edit-actions {
+    margin-top: auto;
+    padding-top: space(2);
+    display: flex;
+    align-items: center;
+    gap: space(3);
+  }
+
+  &__edit-actions-right {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    margin-left: auto;
+  }
+
+  // ---- Card 2: Details body ----
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: space(6);
+  }
+
+  // ---- Sections ----
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: space(3);
+    position: relative;
+
+    &--clickable {
+      cursor: pointer;
+      border-radius: radius(2);
+      @include transition(background-color, 0.15s, ease);
+
+      &:hover {
+        background-color: color(primary, 50);
+      }
+    }
+  }
+
+  &__section-title {
+    @include text(body2, semibold);
+    color: color(text, primary);
+    margin: 0;
+  }
+
+  // ---- Description ----
+  &__description {
+    @include text(body2, regular);
+    color: color(text, primary);
+    line-height: 1.6;
+
+    p {
+      margin: 0;
+    }
+
+    &--empty {
+      color: color(text, secondary);
+      font-style: italic;
+    }
+  }
+
+  // ---- Characteristics chips ----
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(2);
+
+    &--clickable {
+      cursor: pointer;
+      border-radius: radius(2);
+      padding: space(1);
+      margin: -(space(1));
+      @include transition(background-color, 0.15s, ease);
+
+      &:hover {
+        background-color: color(primary, 50);
+      }
+    }
+  }
+
+  &__chip {
+    @include text(caption, medium);
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    padding: space(1) space(3);
+    border-radius: radius(2);
+    border: 1px solid color(borders, default);
+    background-color: color(white, default);
+    color: color(text, primary);
+
+    &--editable {
+      cursor: pointer;
+      @include transition((border-color, color, background-color), 0.15s, ease);
+
+      &:hover {
+        border-color: color(primary, 300);
+        background-color: color(primary, 50);
+      }
+    }
+
+    &--add {
+      cursor: pointer;
+      border-style: dashed;
+      color: color(text, secondary);
+      @include transition((border-color, color, background-color), 0.15s, ease);
+
+      &:hover {
+        border-color: color(primary, 400);
+        color: color(primary, 700);
+        background-color: color(primary, 50);
+      }
+    }
+
+    &--tag {
+      background-color: color(info, 50);
+      color: color(info, 700);
+      border-color: color(info, 200);
+    }
+  }
+
+  // ---- Tag dropdown ----
+  &__tag-dropdown {
+    position: absolute;
+    z-index: 10;
+    margin-top: space(1);
+    background-color: color(white, default);
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    box-shadow: shadow(md);
+    padding: space(1);
+    min-width: 200px;
+  }
+
+  &__tag-option {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    width: 100%;
+    padding: space(2) space(3);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: radius(1);
+    @include text(body2, regular);
+    color: color(text, primary);
+    @include transition(background-color, 0.15s, ease);
+
+    &:hover {
+      background-color: color(neutral, 50);
+    }
+
+    &--active {
+      background-color: color(info, 50);
+      font-weight: 500;
+    }
+  }
+
+  &__tag-option-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    color: color(info, 600);
+  }
+
+  &__tag-dropdown-divider {
+    height: 1px;
+    background-color: color(borders, default);
+    margin: space(1) 0;
+  }
+
+  &__tag-dropdown-manage {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    width: 100%;
+    padding: space(2) space(3);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: radius(1);
+    @include text(caption, medium);
+    color: color(text, secondary);
+    @include transition(background-color, 0.15s, ease);
+
+    &:hover {
+      background-color: color(neutral, 50);
+      color: color(text, primary);
+    }
+  }
+
+  // ---- Price block (B2C style) ----
+  &__price-block {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+  }
+
+  &__price-label {
+    @include text(caption, regular);
+    color: color(text, secondary);
+  }
+
+  &__price-value {
+    @include text(h1, semibold);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+  }
+
+  // ---- Dimensions (2-column grid) ----
+  &__dimensions {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: space(1);
+
+    @include respond-to(md) {
+      grid-template-columns: 1fr 1fr;
+      gap: space(1) space(8);
+    }
+  }
+
+  &__dimension-row {
+    display: flex;
+    align-items: center;
+    gap: space(4);
+    padding: 0;
+    border-bottom: 1px solid color(borders, light);
+  }
+
+  &__dimension-label {
+    @include text(body2, semibold);
+    color: color(text, primary);
+    min-width: 120px;
+    flex-shrink: 0;
+  }
+
+  &__dimension-input {
+    max-width: 320px;
+    flex: 1;
+  }
+
+  // ---- Stock Bottom Bar ----
+  &__stock-bar {
+    position: fixed;
+    bottom: 0;
+    left: 240px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: space(3) space(6);
+    background-color: color(white, default);
+    border-top: 1px solid color(borders, default);
+    z-index: 50;
+    gap: space(4);
+    transition: left 0.3s ease;
+
+    .app-layout--sidebar-collapsed & {
+      left: 72px;
+    }
+
+    @include respond-to(md) {
+      padding: space(3) space(8);
+    }
+  }
+
+  &__stock-badges {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  &__stock-badge {
+    @include text(caption, semibold);
+    font-family: $fontfamily-highlight;
+    display: inline-flex;
+    align-items: center;
+    padding: space(1) space(3);
+    border-radius: radius(250);
+    white-space: nowrap;
+
+    &--success {
+      background-color: color(success, 100);
+      color: color(success, 700);
+      border: 1px solid color(success, 200);
+    }
+
+    &--warning {
+      background-color: color(warning, 50);
+      color: color(warning, 700);
+      border: 1px solid color(warning, 200);
+    }
+
+    &--error {
+      background-color: color(error, 50);
+      color: color(error, 600);
+      border: 1px solid color(error, 200);
+    }
+
+    &--neutral {
+      background-color: color(neutral, 100);
+      color: color(neutral, 600);
+      border: 1px solid color(neutral, 300);
+    }
+
+    &--primary {
+      background-color: color(primary, 100);
+      color: color(primary, 800);
+      border: 1px solid color(primary, 300);
+    }
+
+    &--clickable {
+      cursor: pointer;
+      @include transition((background-color, border-color, box-shadow), 0.15s, ease);
+
+      &:hover {
+        box-shadow: shadow(xs);
+        filter: brightness(0.95);
+      }
+    }
+  }
+
+  &__stock-global {
+    position: relative;
+  }
+
+  &__stock-dropdown {
+    position: absolute;
+    bottom: calc(100% + space(2));
+    right: 0;
+    background-color: color(white, default);
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    box-shadow: shadow(md);
+    min-width: 200px;
+    z-index: 60;
+    padding: space(1) 0;
+  }
+
+  &__stock-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    width: 100%;
+    padding: space(2) space(4);
+    border: none;
+    background: none;
+    @include text(body2, medium);
+    color: color(text, primary);
+    cursor: pointer;
+    @include transition(background-color, 0.1s, ease);
+
+    &:hover {
+      background-color: color(primary, 50);
+    }
+  }
+
+}
+
+.categories-modal {
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+  }
+
+  &__input {
+    flex: 1;
+
+    .input-field__input {
+      background-color: color(primary, 50);
+      border-color: color(primary, 200);
+    }
+  }
+
+  &__item-name {
+    flex: 1;
+    @include text(body2, regular);
+    color: color(text, primary);
+    padding: space(2) space(3);
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    background-color: color(white, default);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__create-row {
+    display: flex;
+    align-items: flex-start;
+    gap: space(3);
+    width: 100%;
+    margin-top: space(3);
+    padding-top: space(3);
+    border-top: 1px solid color(borders, light);
+  }
+
+  &__new-input {
+    flex: 1;
+  }
+}
+
+// ========================================
+// TRANSFER MODAL
+// ========================================
+
+.transfer-modal {
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+  }
+}
+
+// ========================================
+// AVAILABILITY MODAL
+// ========================================
+
+.availability-modal {
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+  }
+
+  &__hint {
+    @include text(caption, regular);
+    color: color(text, secondary);
+  }
+
+  &__results {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+    margin-top: space(4);
+  }
+
+  &__results-title {
+    @include text(body1, semibold);
+    color: color(text, primary);
+    margin: 0;
+    text-align: center;
+  }
+}
+
+// ========================================
+// IMAGE MANAGER MODAL
+// ========================================
+
+.image-manager {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space(4);
+
+  &__preview {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1;
+    border-radius: radius(3);
+    border: 1px solid color(borders, default);
+    background-color: color(neutral, 50);
+    overflow: hidden;
+    @include flex-center;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: space(2);
+    }
+  }
+
+  &__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: space(2);
+    @include text(body2, regular);
+    color: color(neutral, 400);
+  }
+
+  &__strip {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &__thumb {
+    width: 64px;
+    height: 64px;
+    border-radius: radius(2);
+    border: 2px solid color(borders, default);
+    background-color: color(neutral, 50);
+    overflow: visible;
+    cursor: pointer;
+    @include flex-center;
+    @include transition((border-color, box-shadow), 0.15s, ease);
+    position: relative;
+    padding: 0;
+    touch-action: none;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 2px;
+      border-radius: radius(1);
+    }
+
+    &:hover {
+      border-color: color(primary, 300);
+    }
+
+    &--selected {
+      border-color: color(primary, 500);
+      box-shadow: 0 0 0 2px color(primary, 200);
+    }
+
+    &--add {
+      border-style: dashed;
+      border-color: color(neutral, 300);
+      color: color(neutral, 400);
+      background-color: color(white, default);
+      @include transition((border-color, color, background-color), 0.15s, ease);
+
+      &:hover {
+        border-color: color(primary, 400);
+        color: color(primary, 600);
+        background-color: color(primary, 50);
+      }
+    }
+
+    &--overlay {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border-color: color(primary, 400);
+      background-color: color(white, default);
+      overflow: hidden;
+    }
+  }
+
+  &__grip {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background-color: color(neutral, 200);
+    color: color(neutral, 600);
+    border-radius: 0 radius(1) 0 radius(1);
+    cursor: grab;
+    padding: 0;
+    z-index: 1;
+    opacity: 0;
+    @include transition(opacity, 0.15s, ease);
+
+    .image-manager__thumb:hover & {
+      opacity: 1;
+    }
+
+    &:active {
+      cursor: grabbing;
+      background-color: color(primary, 200);
+      color: color(primary, 700);
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    @include text(caption, semibold);
+    font-size: 9px;
+    line-height: 1;
+    background-color: color(primary, 500);
+    color: color(white, default);
+    padding: 2px space(1);
+    border-radius: radius(1);
+    white-space: nowrap;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  &__hint {
+    @include text(caption, regular);
+    color: color(text, secondary);
+    margin: 0;
+  }
+}
+
+// ---- Admin-only product indicators ----
+.product-detail {
+  &__name--admin-only {
+    display: inline-flex;
+    align-items: center;
+    gap: space(2);
+  }
+
+  &__admin-lock {
+    color: color(warning, 500);
+    flex-shrink: 0;
+  }
+
+  &__admin-only-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: space(2);
+    @include text(body2, medium);
+    color: color(text, secondary);
+    cursor: pointer;
+    padding: space(1) 0;
+
+    svg {
+      color: color(warning, 500);
+      @include transition(color, 0.2s, ease);
+    }
+
+    span {
+      @include text(body2, medium);
+    }
+  }
+
+  &__admin-only-icon--off {
+    color: color(neutral, 400) !important;
+  }
+
+  &__admin-only-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  &__admin-only-slider {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+    background-color: color(neutral, 300);
+    border-radius: 11px;
+    @include transition((background-color), 0.2s, ease);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      background-color: color(white, default);
+      border-radius: 50%;
+      @include transition(transform, 0.2s, ease);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-detail__admin-only-input:checked + & {
+      background-color: color(warning, 500);
+
+      &::after {
+        transform: translateX(18px);
+      }
+    }
+
+    .product-detail__admin-only-input:focus-visible + & {
+      box-shadow: 0 0 0 2px color(warning, 100);
+    }
+  }
+}

@@ -1,0 +1,51 @@
+// ========================================
+// PAGE HOME
+// ========================================
+
+@use '../abstracts' as *;
+
+.page-home {
+  padding: space(6);
+
+  @include respond-to(md) {
+    padding: space(8);
+  }
+
+  &__header {
+    margin-bottom: space(8);
+  }
+
+  &__title {
+    @include text(h2, semibold);
+    color: color(secondary, 500);
+    margin-bottom: space(2);
+  }
+
+  &__subtitle {
+    @include text(body1, regular);
+    color: color(neutral, 600);
+    margin-bottom: 0;
+  }
+
+  &__section {
+    margin-bottom: space(8);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__section-title {
+    @include text(overline, semibold);
+    color: color(neutral, 600);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: space(4);
+  }
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(3);
+  }
+}

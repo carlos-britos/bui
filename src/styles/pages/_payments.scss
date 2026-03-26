@@ -1,0 +1,213 @@
+// ========================================
+// PAGE PAYMENTS
+// ========================================
+
+@use '../abstracts' as *;
+
+.page-payments {
+  padding: space(6);
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+  padding-bottom: space(24);
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+
+  @include respond-to(md) {
+    padding: space(8);
+    padding-bottom: space(24);
+  }
+
+  // ---- Payment Cards List ----
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+  }
+
+  // ---- Payment Card ----
+  &__card {
+    @include transition((box-shadow, transform), 0.2s, ease);
+
+    &:hover {
+      box-shadow: shadow(card);
+    }
+  }
+
+  // ---- Card Header ----
+  &__card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(3);
+    flex-wrap: wrap;
+  }
+
+  &__header-left {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    min-width: 0;
+  }
+
+  &__order-id {
+    @include text(body1, semibold);
+    font-family: $fontfamily-highlight;
+    color: color(primary, 700);
+  }
+
+  &__company {
+    @include text(body1, semibold);
+    color: color(text, primary);
+  }
+
+  &__badges {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+
+  // IVA Badge (reuses orders pattern)
+  &__iva-badge {
+    @include text(overline, semibold);
+    display: inline-flex;
+    align-items: center;
+    padding: 1px space(2);
+    border-radius: radius(250);
+    background-color: color(success, 100);
+    color: color(success, 700);
+    border: 1px solid color(success, 200);
+    line-height: 1.2;
+  }
+
+  // ---- Card Body ----
+  &__card-body {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+
+    @include respond-to(md) {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: space(6);
+    }
+  }
+
+  // Left side: event, dates, notes, payment list
+  &__body-left {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__event-location {
+    @include text(body2, regular);
+    color: color(text, secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+  }
+
+  &__dates {
+    @include text(body2, regular);
+    font-family: $fontfamily-highlight;
+    color: color(text, secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+  }
+
+  &__notes {
+    @include text(caption, regular);
+    color: color(text, tertiary);
+    font-style: italic;
+  }
+
+  // ---- Payment List (inline) ----
+  &__payment-list {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+    margin-top: space(2);
+  }
+
+  &__payment-item {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    flex-wrap: wrap;
+  }
+
+  &__payment-amount {
+    @include text(body2, semibold);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+    min-width: 80px;
+  }
+
+  &__payment-method {
+    @include text(caption, regular);
+    color: color(text, secondary);
+  }
+
+  &__payment-date {
+    @include text(caption, regular);
+    font-family: $fontfamily-highlight;
+    color: color(text, tertiary);
+  }
+
+  &__payment-notes {
+    @include text(caption, regular);
+    color: color(text, tertiary);
+    font-style: italic;
+  }
+
+  &__no-payments {
+    @include text(caption, regular);
+    color: color(text, disabled);
+    font-style: italic;
+  }
+
+  // Right side: amounts stacked
+  &__amounts {
+    flex-shrink: 0;
+  }
+}
+
+// ========================================
+// REGISTER PAYMENT MODAL
+// ========================================
+
+.register-payment-modal {
+  &__summary {
+    padding: space(3);
+    background-color: color(neutral, 50);
+    border-radius: radius(2);
+    margin-bottom: space(4);
+    gap: space(2);
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+  }
+
+  &__attachment {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(3);
+  }
+
+  &__attachment-label {
+    @include text(body2, regular);
+    color: color(text, secondary);
+  }
+}

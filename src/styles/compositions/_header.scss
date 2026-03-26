@@ -1,0 +1,159 @@
+@use '../abstracts' as *;
+
+// ========================================
+// PAGE HEADER - Componente de cabecera
+// ========================================
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: space(3) space(6);
+  background-color: color(primary, 500);
+  min-height: 64px;
+  max-height: 64px;
+
+  // Título de la página
+  &__title {
+    @include text(h4, 600);
+    color: color(secondary, 800);
+    margin: 0;
+  }
+
+  // Contenedor de acciones (derecha)
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: space(4);
+  }
+
+  // Botón de notificaciones
+  &__notification {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: radius(circle);
+    background-color: transparent;
+    color: color(secondary, 800);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: color(primary, 400);
+    }
+
+    &:focus-visible {
+      @include focus-ring(color(secondary, 800));
+    }
+  }
+
+  // Badge de notificaciones
+  &__notification-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 10px;
+    height: 10px;
+    border-radius: radius(circle);
+    background-color: color(error, 500);
+    border: 2px solid color(primary, 500);
+  }
+
+  // Contenedor de info del usuario
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+
+    &--clickable {
+      cursor: pointer;
+      border-radius: radius(2);
+      padding: space(1) space(2);
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: color(primary, 400);
+      }
+
+      &:focus-visible {
+        @include focus-ring(color(secondary, 800));
+      }
+    }
+  }
+
+  // Info textual del usuario
+  &__user-info {
+    display: none;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: space(1);
+
+    @include respond-to(md) {
+      display: flex;
+    }
+  }
+
+  // Rol del usuario
+  &__user-role {
+    @include text(caption, bold);
+    color: color(secondary, 800);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  // Email del usuario
+  &__user-email {
+    @include text(caption, regular);
+    color: color(secondary, 700);
+  }
+
+  // Avatar del usuario
+  &__user-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: radius(circle);
+    background-color: color(secondary, 700);
+    color: color(white, default);
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    span {
+      @include text(body2, semibold);
+    }
+  }
+
+  // Botón de logout
+  &__logout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: radius(circle);
+    background-color: transparent;
+    color: color(secondary, 800);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+      background-color: color(primary, 400);
+    }
+
+    &:focus-visible {
+      @include focus-ring(color(secondary, 800));
+    }
+  }
+}

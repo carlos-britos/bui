@@ -1,0 +1,698 @@
+// ========================================
+// PAGE PRICES
+// ========================================
+
+@use '../abstracts' as *;
+
+.page-prices {
+  padding: space(6);
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+
+  @include respond-to(md) {
+    padding: space(8);
+  }
+
+  // Price List Card
+  &__list {
+    overflow: hidden;
+  }
+
+  // Table
+  &__table-wrapper {
+    overflow-x: auto;
+
+    // Custom scrollbar
+    &::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: color(neutral, 100);
+      border-radius: radius(4);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: color(neutral, 300);
+      border-radius: radius(4);
+
+      &:hover {
+        background: color(neutral, 400);
+      }
+    }
+  }
+
+  &__table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: collapse;
+    user-select: none;
+    table-layout: fixed;
+  }
+
+  // Table Header
+  &__th {
+    @include text(caption, semibold);
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: space(4) space(4);
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+
+    &--product {
+      width: 300px;
+      min-width: 300px;
+      background-color: color(primary, 400);
+      color: color(secondary, 900);
+      border-radius: radius(2) 0 0 0;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+
+      // Shadow to indicate scroll
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: -8px;
+        bottom: 0;
+        width: 8px;
+        background: linear-gradient(to right, rgba(0, 0, 0, 0.08), transparent);
+        pointer-events: none;
+      }
+    }
+
+    &--price {
+      width: 180px;
+      min-width: 180px;
+      max-width: 180px;
+      text-align: center;
+      background-color: color(primary, 400);
+      color: color(secondary, 900);
+      padding: space(3) space(3);
+
+      &:last-child {
+        border-radius: 0 radius(2) 0 0;
+      }
+    }
+  }
+
+  // Column header content
+  &__th-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: space(1);
+  }
+
+  &__th-name-row {
+    display: flex;
+    align-items: center;
+    gap: space(1);
+    position: relative;
+  }
+
+  &__th-name {
+    @include text(caption, semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__th-dates {
+    @include text(caption, regular);
+    text-transform: none;
+    letter-spacing: normal;
+    opacity: 0.8;
+    font-size: 0.65rem;
+  }
+
+  &__th-edit-icon {
+    opacity: 0;
+    flex-shrink: 0;
+    @include transition(opacity, 0.15s, ease);
+    position: absolute;
+    left: calc(100% + space(2));
+  }
+
+  // Table Row
+  &__row {
+    @include transition(background-color, 0.15s, ease);
+
+    &:not(:last-child) {
+      border-bottom: 1px solid color(borders, light);
+    }
+
+    &:hover {
+      background-color: color(primary, 50, 50);
+    }
+  }
+
+  // Table Cells
+  &__td {
+    padding: space(3) space(4);
+    vertical-align: middle;
+
+    &--product {
+      width: 300px;
+      min-width: 300px;
+      background-color: color(white, default);
+      position: sticky;
+      left: 0;
+      z-index: 1;
+
+      // Shadow to indicate scroll
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: -8px;
+        bottom: 0;
+        width: 8px;
+        background: linear-gradient(to right, rgba(0, 0, 0, 0.06), transparent);
+        pointer-events: none;
+      }
+    }
+
+    &--price {
+      width: 180px;
+      min-width: 180px;
+      max-width: 180px;
+      text-align: center;
+      background-color: color(white, default);
+      border-left: 1px solid color(borders, light);
+      padding: space(2);
+    }
+  }
+
+  // Product Name
+  &__product-name {
+    @include text(body1, medium);
+    color: color(text, primary);
+
+    &--admin-only {
+      display: inline-flex;
+      align-items: center;
+      gap: space(1);
+    }
+  }
+
+  &__admin-lock {
+    color: color(warning, 500);
+    flex-shrink: 0;
+  }
+
+  // Price Display (click to edit)
+  &__price-display {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: space(2);
+    padding: space(2) space(2);
+    border: 2px solid transparent;
+    background: transparent;
+    border-radius: radius(2);
+    cursor: pointer;
+    @include transition((border-color, background-color), 0.15s, ease);
+    width: 100%;
+    height: 40px;
+    box-sizing: border-box;
+
+    &:hover {
+      border-color: color(primary, 300);
+      background-color: color(primary, 50);
+
+      .page-prices__price-edit-icon {
+        opacity: 1;
+        width: 14px;
+        margin-right: space(1);
+      }
+    }
+
+    &:focus {
+      outline: none;
+      border-color: color(primary, 400);
+      background-color: color(primary, 50);
+    }
+
+    &--loading {
+      cursor: default;
+      border-color: color(primary, 200);
+      background-color: color(primary, 50);
+
+      .page-prices__price-value {
+        opacity: 0.5;
+      }
+    }
+
+    &--readonly {
+      cursor: default;
+
+      &:hover {
+        border-color: transparent;
+        background-color: transparent;
+      }
+    }
+  }
+
+  &__price-loader {
+    color: color(primary, 500);
+    flex-shrink: 0;
+    animation: spin 0.8s linear infinite;
+  }
+
+  &__price-value {
+    @include text(body1, semibold);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+  }
+
+  &__price-edit-icon {
+    color: color(neutral, 400);
+    opacity: 0;
+    width: 0;
+    flex-shrink: 0;
+    @include transition((opacity, width, margin), 0.15s, ease);
+  }
+
+  // Price Edit Mode
+  &__price-edit {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: space(1);
+    background-color: color(white, default);
+    border: 2px solid color(primary, 400);
+    border-radius: radius(2);
+    box-shadow: elevation(2);
+    width: 100%;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 space(2);
+  }
+
+  &__price-symbol {
+    @include text(body1, medium);
+    font-family: $fontfamily-highlight;
+    color: color(text, secondary);
+    flex-shrink: 0;
+  }
+
+  &__price-input {
+    @include text(body1, semibold);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+    border: none;
+    background: transparent;
+    width: 80px;
+    min-width: 0;
+    padding: space(1) 0;
+    text-align: right;
+
+    &:focus {
+      outline: none;
+    }
+  }
+
+  &__price-revert {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: radius(1);
+    cursor: pointer;
+    flex-shrink: 0;
+    background-color: color(neutral, 100);
+    color: color(neutral, 600);
+    margin-right: auto;
+    @include transition((background-color, color), 0.15s, ease);
+
+    &:hover {
+      background-color: color(error, 100);
+      color: color(error, 600);
+    }
+  }
+
+
+  // Modal specific styles
+  &__modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+  }
+
+  &__modal-dates {
+    display: flex;
+    gap: space(3);
+
+    > * {
+      flex: 1;
+    }
+  }
+
+  &__modal-label {
+    @include text(label, medium);
+    color: color(text, secondary);
+    display: block;
+    margin-bottom: space(2);
+  }
+
+  &__modal-empty {
+    @include text(body2, regular);
+    color: color(text, secondary);
+    text-align: center;
+    padding: space(4) 0;
+  }
+
+  // Edit column modal - Products section
+  &__modal-products {
+    display: flex;
+    flex-direction: column;
+    gap: space(3);
+    margin-top: space(2);
+  }
+
+  &__modal-products-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__modal-products-title {
+    @include text(body1, semibold);
+    color: color(text, primary);
+  }
+
+  &__modal-products-list {
+    border: 1px solid color(borders, light);
+    border-radius: radius(2);
+    max-height: 300px;
+    overflow-y: auto;
+  }
+
+  &__modal-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th, td {
+      padding: space(2) space(3);
+      text-align: left;
+    }
+
+    th {
+      @include text(caption, semibold);
+      color: color(text, secondary);
+      background-color: color(neutral, 50);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+
+      &:last-child {
+        text-align: right;
+        width: 120px;
+      }
+    }
+
+    td {
+      @include text(body2, regular);
+      color: color(text, primary);
+      border-top: 1px solid color(borders, light);
+
+      &:last-child {
+        text-align: right;
+      }
+    }
+
+    tbody tr:hover {
+      background-color: color(neutral, 50);
+    }
+  }
+
+  &__modal-price-input {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    background-color: color(white, default);
+    border: 1px solid color(borders, default);
+    border-radius: radius(1);
+    padding: space(1) space(2);
+    @include transition(border-color, 0.15s, ease);
+
+    &:focus-within {
+      border-color: color(primary, 500);
+    }
+
+    span {
+      @include text(body2, medium);
+      color: color(text, secondary);
+    }
+
+    input {
+      @include text(body2, medium);
+      font-family: $fontfamily-highlight;
+      color: color(text, primary);
+      border: none;
+      background: transparent;
+      width: 70px;
+      text-align: right;
+      outline: none;
+    }
+  }
+
+  &__modal-footer-actions {
+    display: flex;
+    gap: space(3);
+  }
+
+  // Bulk modifier section
+  &__modal-bulk-modifier {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    padding: space(4);
+    background-color: color(neutral, 50);
+    border-radius: radius(2);
+    margin-top: space(3);
+  }
+
+  &__modal-bulk-label {
+    @include text(body2, medium);
+    color: color(text, primary);
+    white-space: nowrap;
+  }
+
+  &__modal-bulk-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: space(1);
+    background-color: color(white, default);
+    border: 1px solid color(borders, default);
+    border-radius: radius(1);
+    padding: space(2) space(3);
+    margin-left: auto;
+    @include transition(border-color, 0.15s, ease);
+
+    &:focus-within {
+      border-color: color(primary, 500);
+    }
+  }
+
+  &__modal-bulk-input {
+    @include text(body2, semibold);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+    border: none;
+    background: transparent;
+    width: 60px;
+    text-align: right;
+    outline: none;
+
+    &::placeholder {
+      color: color(text, disabled);
+    }
+  }
+
+  &__modal-bulk-percent {
+    @include text(body2, semibold);
+    font-family: $fontfamily-highlight;
+    color: color(text, secondary);
+  }
+
+  // Clickable column header
+  &__th--clickable {
+    cursor: pointer;
+    @include transition(background-color, 0.15s, ease);
+
+    &:hover {
+      background-color: color(primary, 500);
+
+      .page-prices__th-edit-icon {
+        opacity: 1;
+      }
+    }
+  }
+
+  // CSV Upload Dropzone
+  &__csv-dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    border: 2px dashed color(borders, default);
+    border-radius: radius(2);
+    background-color: color(neutral, 50);
+    @include transition((border-color, background-color), 0.2s, ease);
+
+    &--dragging {
+      border-color: color(primary, 400);
+      background-color: color(primary, 50);
+
+      .page-prices__csv-dropzone-icon {
+        color: color(primary, 500);
+      }
+    }
+  }
+
+  &__csv-input {
+    display: none;
+  }
+
+  &__csv-dropzone-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: space(3);
+    padding: space(6);
+    text-align: center;
+  }
+
+  &__csv-dropzone-icon {
+    color: color(neutral, 400);
+    @include transition(color, 0.2s, ease);
+  }
+
+  &__csv-dropzone-text {
+    @include text(body1, medium);
+    color: color(text, secondary);
+    margin: 0;
+  }
+
+  &__csv-dropzone-divider {
+    @include text(caption, regular);
+    color: color(text, disabled);
+    text-transform: uppercase;
+  }
+
+  // Preview Dialog
+  &__preview-dialog {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+  }
+
+  &__preview-summary {
+    @include text(body1, regular);
+    color: color(text, primary);
+    margin: 0;
+    padding: space(3);
+    background-color: color(neutral, 50);
+    border-radius: radius(2);
+    text-align: center;
+
+    strong {
+      font-weight: 600;
+      color: color(primary, 600);
+    }
+  }
+
+  &__preview-list {
+    border: 1px solid color(borders, light);
+    border-radius: radius(2);
+    max-height: 280px;
+    overflow-y: auto;
+  }
+
+  &__preview-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th, td {
+      padding: space(2) space(3);
+      text-align: left;
+    }
+
+    th {
+      @include text(caption, semibold);
+      color: color(text, secondary);
+      background-color: color(neutral, 50);
+      position: sticky;
+      top: 0;
+      z-index: 1;
+
+      &:not(:first-child) {
+        text-align: right;
+      }
+    }
+
+    td {
+      @include text(body2, regular);
+      color: color(text, primary);
+      border-top: 1px solid color(borders, light);
+
+      &:not(:first-child) {
+        text-align: right;
+      }
+    }
+
+    tbody tr:hover {
+      background-color: color(neutral, 50);
+    }
+  }
+
+  &__preview-price {
+    font-family: $fontfamily-highlight;
+    @include text(body2, medium);
+
+    &--new {
+      color: color(primary, 600);
+      font-weight: 600;
+    }
+  }
+
+  &__preview-diff {
+    font-family: $fontfamily-highlight;
+    @include text(body2, semibold);
+
+    &--positive {
+      color: color(success, 600);
+    }
+
+    &--negative {
+      color: color(error, 600);
+    }
+  }
+
+  &__preview-more {
+    @include text(caption, regular);
+    color: color(text, secondary);
+    text-align: center;
+    padding: space(3);
+    margin: 0;
+    border-top: 1px solid color(borders, light);
+    background-color: color(neutral, 50);
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

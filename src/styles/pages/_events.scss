@@ -1,0 +1,760 @@
+// ========================================
+// PAGE EVENTS
+// ========================================
+
+@use '../abstracts' as *;
+
+// Entrance animation
+@keyframes event-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-events {
+  padding: space(6);
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+  padding-bottom: space(24);
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+
+  @include respond-to(md) {
+    padding: space(8);
+    padding-bottom: space(24);
+  }
+
+  // Cards list (single column)
+  &__grid {
+    display: flex;
+    flex-direction: column;
+    gap: space(5);
+  }
+
+  // ---- Event Card ----
+  &__card {
+    display: flex;
+    flex-direction: column;
+    border-left: 4px solid transparent;
+    @include transition((box-shadow, transform, border-color), 0.2s, ease);
+
+    // Staggered entrance animation
+    animation: event-card-enter 0.3s ease both;
+    animation-delay: calc(var(--card-index, 0) * 0.06s);
+
+    // Hover elevation
+    &:hover {
+      box-shadow: shadow(card);
+      transform: translateY(-2px);
+    }
+
+    // Left border accent by status
+    &--entregado {
+      border-left-color: color(success, 400);
+    }
+
+    &--confirmado {
+      border-left-color: color(primary, 400);
+    }
+
+    &--pre-reserva {
+      border-left-color: color(warning, 400);
+    }
+
+    &--en-proceso {
+      border-left-color: color(info, 500);
+    }
+
+    &--cancelado {
+      border-left-color: color(error, 500);
+    }
+
+    &--pedido-listo {
+      border-left-color: color(success, 500);
+    }
+
+    &--finalizado {
+      border-left-color: color(neutral, 500);
+    }
+  }
+
+  // ---- Card Header ----
+  &__card-header {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+  }
+
+  &__card-header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: space(3);
+  }
+
+  &__card-header-left {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  // Company name
+  &__company {
+    @include text(body2, semibold);
+    color: color(text, primary);
+  }
+
+  // Contact status with icon
+  &__contact {
+    @include text(caption, regular);
+    color: color(text, tertiary);
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+  }
+
+  // Location row
+  &__card-location-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: space(3);
+    flex-wrap: wrap;
+  }
+
+  &__location {
+    @include text(body2, regular);
+    color: color(text, secondary);
+  }
+
+  // Date with calendar icon
+  &__dates {
+    @include text(body2, regular);
+    font-family: $fontfamily-highlight;
+    color: color(text, secondary);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+  }
+
+  // ---- Card Body ----
+  &__card-body {
+    flex: 1;
+  }
+
+  // ---- Notes ----
+  &__notes {
+    margin-bottom: space(3);
+    border-radius: radius(2);
+
+    &--has-content {
+      padding: space(2) space(3) space(2) 0;
+    }
+  }
+
+  &__notes-text {
+    @include text(caption, 500);
+    color: color(text, primary);
+    font-style: italic;
+    margin: 0;
+
+    &--empty {
+      display: inline-flex;
+      align-items: center;
+      gap: space(1);
+      font-style: italic;
+      color: color(text, disabled);
+    }
+  }
+
+  // ---- Items list (4 per column, flowing vertically) ----
+  &__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: space(1) space(6);
+  }
+
+  &__item {
+    @include text(body2, regular);
+    color: color(text, secondary);
+    display: flex;
+    align-items: baseline;
+    gap: space(1);
+    flex-wrap: wrap;
+  }
+
+  &__item-qty {
+    @include text(body2, semibold);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+  }
+
+  &__item-product {
+    color: color(text, primary);
+  }
+
+  &__item-separator {
+    color: color(text, tertiary);
+  }
+
+  &__item-detail {
+    color: color(text, tertiary);
+  }
+
+  // "+N más" pill badge
+  &__item-more {
+    @include text(overline, semibold);
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    padding: 1px space(2);
+    margin-top: space(1);
+    border-radius: radius(250);
+    background-color: color(neutral, 100);
+    color: color(text, secondary);
+    border: 1px solid color(neutral, 200);
+    line-height: 1.2;
+  }
+
+  // ---- Card Footer ----
+  &__card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(2);
+  }
+
+  &__card-footer-left {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+  }
+
+  &__card-footer-right {
+    display: flex;
+    align-items: center;
+    gap: space(1);
+  }
+
+  &__delivery-method {
+    @include text(caption, semibold);
+    color: color(text, secondary);
+    background-color: color(neutral, 100);
+    padding: space(1) space(2);
+    border-radius: radius(2);
+    border: 1px solid color(neutral, 200);
+  }
+
+  // ---- Status Dropdown ----
+  &__status-dropdown {
+    position: relative;
+  }
+
+  &__status-trigger {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+  }
+
+  &__status-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    margin-top: space(1);
+    background-color: color(white, default);
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    box-shadow: shadow(md);
+    padding: space(1);
+    min-width: 180px;
+  }
+
+  &__status-option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: space(2) space(3);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: radius(1);
+    @include transition(background-color, 0.15s, ease);
+
+    &:hover {
+      background-color: color(neutral, 50);
+    }
+
+    &--active {
+      background-color: color(primary, 50);
+    }
+  }
+
+  // ---- Editable Notes ----
+  &__notes--editable {
+    cursor: pointer;
+
+    &:hover {
+      background-color: color(primary, 50);
+    }
+  }
+
+  &__notes-textarea {
+    width: 100%;
+    min-height: 60px;
+    padding: space(2) space(3);
+    border: 1px solid color(primary, 300);
+    border-radius: radius(2);
+    @include text(caption, regular);
+    font-family: $fontfamily-base;
+    resize: vertical;
+
+    &:focus {
+      outline: none;
+      border-color: color(primary, 500);
+    }
+  }
+
+  // ---- Datetime Row ----
+  &__datetime-row {
+    display: flex;
+    gap: space(4);
+    margin-bottom: space(3);
+    flex-wrap: wrap;
+  }
+
+  &__datetime-field {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    @include text(caption, regular);
+    color: color(text, secondary);
+  }
+
+  &__datetime-label {
+    @include text(caption, semibold);
+    color: color(text, secondary);
+    white-space: nowrap;
+  }
+
+  &__datetime-input {
+    padding: space(1) space(2);
+    border: 1px solid color(borders, default);
+    border-radius: radius(1);
+    @include text(caption, regular);
+    font-family: $fontfamily-highlight;
+
+    &:focus {
+      outline: none;
+      border-color: color(primary, 400);
+    }
+  }
+
+  // ---- Drag & Drop ----
+  &__card-wrapper {
+    &--dragging {
+      opacity: 0.4;
+    }
+  }
+
+  &__grip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: space(1);
+    cursor: grab;
+    color: color(text, tertiary);
+    border: none;
+    background: none;
+    border-radius: radius(1);
+    @include transition(color, 0.15s, ease);
+
+    &:hover {
+      color: color(text, secondary);
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  // ---- Event Detail Modal ----
+
+  &__modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: space(5);
+  }
+
+  &__modal-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: space(4);
+
+    @include respond-to(md) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__modal-dates-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: space(4);
+
+    @include respond-to(md) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__modal-datetime-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+  }
+
+  &__modal-assignments {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: space(4);
+  }
+
+  &__modal-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+  }
+
+  &__modal-info-label {
+    @include text(body2, semibold);
+    color: color(text, primary);
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &__modal-info-value {
+    @include text(body2, regular);
+    color: color(text, secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+
+    svg {
+      color: color(text, tertiary);
+      flex-shrink: 0;
+    }
+
+    &--placeholder {
+      color: color(text, disabled);
+      @include text(body2, regular);
+      font-style: italic;
+    }
+  }
+
+  &__modal-section {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+  }
+
+  &__modal-section-title {
+    @include text(body1, semibold);
+    color: color(text, primary);
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: space(2);
+    padding-bottom: space(1);
+    border-bottom: 1px solid color(neutral, 100);
+
+    svg {
+      color: color(text, secondary);
+    }
+  }
+
+  &__modal-notes {
+    padding: space(3);
+    background-color: color(white, default);
+    border: 1px solid color(neutral, 200);
+    border-radius: radius(2);
+    min-height: 60px;
+
+    p {
+      @include text(body2, regular);
+      color: color(text, primary);
+      margin: 0;
+    }
+
+    &--editable {
+      cursor: pointer;
+      @include transition((background-color, border-color), 0.15s, ease);
+
+      &:hover {
+        background-color: color(neutral, 50);
+        border-color: color(neutral, 300);
+      }
+    }
+
+    &--empty {
+      color: color(text, disabled);
+      font-style: italic;
+    }
+
+    &--editable#{&}--empty {
+      border-style: dashed;
+    }
+  }
+
+  &__notes-textarea--modal {
+    min-height: 80px;
+    resize: vertical;
+  }
+
+  &__modal-table {
+    .table__td {
+      padding-top: space(2);
+      padding-bottom: space(2);
+    }
+  }
+
+  &__modal-qty {
+    @include text(body2, semibold);
+    font-family: $fontfamily-highlight;
+  }
+
+  &__modal-empty {
+    color: color(text, disabled);
+  }
+
+  // ---- Card assignments (team & vehicle tags) ----
+
+  &__card-assignments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: space(1);
+    padding: 0 space(4) space(2);
+  }
+
+  &__card-assignment-tag {
+    @include text(overline, medium);
+    padding: 2px space(2);
+    border-radius: radius(250);
+    background-color: color(primary, 50);
+    color: color(primary, 700);
+    border: 1px solid color(primary, 200);
+
+    &--vehicle {
+      background-color: color(info, 50);
+      color: color(info, 700);
+      border-color: color(info, 200);
+    }
+  }
+
+  // ---- Vehicle multi-select ----
+
+  &__vehicle-select {
+    position: relative;
+  }
+
+  &__vehicle-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(2);
+    width: 100%;
+    padding: space(2) space(3);
+    border: 1px solid color(neutral, 200);
+    border-radius: radius(2);
+    background: color(white, default);
+    @include text(body2, regular);
+    color: color(text, primary);
+    cursor: pointer;
+    @include transition((border-color, box-shadow), 0.15s, ease);
+
+    &:hover {
+      border-color: color(neutral, 300);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: color(primary, 500);
+      box-shadow: 0 0 0 2px color(primary, 100);
+    }
+
+    svg {
+      flex-shrink: 0;
+      color: color(text, secondary);
+    }
+  }
+
+  &__vehicle-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: space(1);
+    background-color: color(white, default);
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    box-shadow: shadow(md);
+    z-index: 10;
+    padding: space(1);
+    min-width: 200px;
+  }
+
+  &__vehicle-option {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    width: 100%;
+    padding: space(2) space(3);
+    border: none;
+    background: none;
+    cursor: pointer;
+    border-radius: radius(1);
+    @include text(body2, regular);
+    color: color(text, primary);
+    @include transition(background-color, 0.15s, ease);
+
+    &:hover {
+      background-color: color(neutral, 50);
+    }
+
+    &--active {
+      background-color: color(info, 50);
+      font-weight: 500;
+    }
+  }
+
+  &__vehicle-option-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    color: color(info, 600);
+  }
+
+  // ---- Modal footer left group ----
+
+  &__modal-footer-left {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+  }
+
+  // ---- History Timeline ----
+
+  &__history-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+  }
+
+  &__history-group {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+  }
+
+  &__history-group-label {
+    @include text(caption, semibold);
+    color: color(text, secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  &__history-entries {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-left: space(3);
+    border-left: 2px solid color(neutral, 200);
+  }
+
+  &__history-entry {
+    display: flex;
+    gap: space(3);
+    padding: space(2) 0;
+    position: relative;
+  }
+
+  &__history-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+    margin-left: calc(-1 * space(3) - 6px);
+    border: 2px solid white;
+
+    &--status_change { background-color: color(info, 500); }
+    &--notes_edit { background-color: color(primary, 400); }
+    &--team_change { background-color: color(success, 500); }
+    &--vehicle_change { background-color: color(info, 600); }
+    &--check_change { background-color: color(warning, 500); }
+    &--time_change { background-color: color(neutral, 500); }
+    &--created { background-color: color(neutral, 400); }
+  }
+
+  &__history-entry-content {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+    flex: 1;
+  }
+
+  &__history-entry-header {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+  }
+
+  &__history-time {
+    @include text(caption, medium);
+    font-family: $fontfamily-highlight;
+    color: color(text, tertiary);
+  }
+
+  &__history-user {
+    @include text(caption, semibold);
+    color: color(text, secondary);
+  }
+
+  &__history-description {
+    @include text(body2, regular);
+    color: color(text, primary);
+    margin: 0;
+  }
+
+  &__history-empty {
+    @include text(body2, regular);
+    color: color(text, disabled);
+    text-align: center;
+    padding: space(8) 0;
+    font-style: italic;
+  }
+
+}

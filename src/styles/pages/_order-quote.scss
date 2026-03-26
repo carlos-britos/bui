@@ -1,0 +1,280 @@
+// ========================================
+// PAGE ORDER QUOTE (hidden, for PNG export)
+// ========================================
+
+@use '../abstracts' as *;
+
+.order-quote {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 800px;
+  padding: 40px;
+  background-color: #ffffff;
+  font-family: $fontfamily-base;
+  color: #1a1a1a;
+
+  // ---- Header ----
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 24px;
+    border-bottom: 3px solid #b8860b;
+    margin-bottom: 24px;
+  }
+
+  &__brand {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__logo {
+    font-family: $fontfamily-base;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #b8860b;
+    line-height: 1;
+  }
+
+  &__brand-sub {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: #666666;
+    margin-top: 4px;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  &__meta-item {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__meta-label {
+    font-size: 12px;
+    color: #888888;
+    font-weight: 500;
+  }
+
+  &__meta-value {
+    font-family: $fontfamily-highlight;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  // ---- Section title ----
+  &__section-title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #b8860b;
+    margin-bottom: 12px;
+  }
+
+  // ---- Client info ----
+  &__client {
+    margin-bottom: 24px;
+    padding: 16px 20px;
+    background-color: #faf8f3;
+    border-radius: 6px;
+    border: 1px solid #e8e0d0;
+  }
+
+  &__client-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__info-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__info-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #666666;
+    min-width: 80px;
+    flex-shrink: 0;
+  }
+
+  &__info-value {
+    font-size: 13px;
+    color: #1a1a1a;
+    font-weight: 500;
+  }
+
+  // ---- Products table ----
+  &__products {
+    margin-bottom: 20px;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  &__th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    background-color: #b8860b;
+    padding: 10px 12px;
+    text-align: left;
+
+    &--qty {
+      width: 60px;
+      text-align: center;
+    }
+
+    &--product {
+      min-width: 200px;
+    }
+
+    &--char {
+      width: 140px;
+      text-align: center;
+    }
+
+    &--price,
+    &--total {
+      width: 120px;
+      text-align: right;
+    }
+  }
+
+  &__tr {
+    &:nth-child(even) {
+      background-color: #faf8f3;
+    }
+  }
+
+  &__td {
+    font-size: 13px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #e8e0d0;
+    color: #333333;
+
+    &--qty {
+      text-align: center;
+      font-family: $fontfamily-highlight;
+      font-weight: 600;
+    }
+
+    &--product {
+      font-weight: 500;
+    }
+
+    &--char {
+      text-align: center;
+      color: #666666;
+      font-size: 12px;
+    }
+
+    &--price,
+    &--total {
+      text-align: right;
+      font-family: $fontfamily-highlight;
+      font-weight: 500;
+    }
+
+    &--total {
+      font-weight: 600;
+    }
+  }
+
+  // ---- Totals ----
+  &__totals {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  &__totals-row {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 13px;
+    color: #333333;
+
+    span:first-child {
+      min-width: 80px;
+      text-align: right;
+      font-weight: 500;
+    }
+
+    span:last-child {
+      min-width: 100px;
+      text-align: right;
+      font-family: $fontfamily-highlight;
+      font-weight: 500;
+    }
+
+    &--grand {
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 2px solid #b8860b;
+
+      span:first-child {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1a1a1a;
+      }
+
+      span:last-child {
+        font-size: 18px;
+        font-weight: 700;
+        color: #b8860b;
+      }
+    }
+  }
+
+  // ---- Horarios ----
+  &__horarios {
+    padding: 16px 20px;
+    background-color: #f5f5f5;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+    margin-bottom: 16px;
+  }
+
+  &__horarios-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    li {
+      font-size: 10px;
+      color: #666666;
+      line-height: 1.4;
+    }
+  }
+
+  // ---- Footer ----
+  &__footer {
+    text-align: center;
+    font-size: 10px;
+    color: #888888;
+    padding-top: 12px;
+    border-top: 1px solid #e0e0e0;
+  }
+}

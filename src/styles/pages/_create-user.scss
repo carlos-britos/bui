@@ -1,0 +1,164 @@
+// ========================================
+// PAGE CREATE USER
+// ========================================
+
+@use '../abstracts' as *;
+
+.create-user {
+  padding: space(6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: space(4);
+  min-height: 100%;
+
+  @include respond-to(md) {
+    padding: space(6) space(8);
+  }
+
+  // ---- Back button ----
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    padding: space(1) space(2);
+    border: none;
+    background: transparent;
+    color: color(text, secondary);
+    cursor: pointer;
+    @include text(body2, medium);
+    border-radius: radius(2);
+    @include transition((color, background-color), 0.15s, ease);
+    align-self: flex-start;
+
+    &:hover {
+      color: color(text, primary);
+      background-color: color(neutral, 100);
+    }
+  }
+
+  // ---- Card ----
+  &__card {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  // ---- Form ----
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+  }
+
+  // ---- Logo ----
+  &__logo {
+    display: flex;
+    justify-content: center;
+    padding: space(2) 0 space(1);
+  }
+
+  &__logo-img {
+    height: 80px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  // ---- Heading ----
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+    margin-bottom: space(1);
+  }
+
+  &__title {
+    @include text(h5, semibold);
+    color: color(text, primary);
+    margin: 0;
+  }
+
+  &__subtitle {
+    @include text(body2, regular);
+    color: color(text, secondary);
+    margin: 0;
+  }
+
+  // ---- Password field with eye toggle ----
+  &__password-field {
+    position: relative;
+
+    .input-field {
+      width: 100%;
+    }
+
+    .input-field__wrapper {
+      position: relative;
+    }
+  }
+
+  &__eye-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(20%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: space(1);
+    border: none;
+    background: transparent;
+    color: color(neutral, 400);
+    cursor: pointer;
+    border-radius: radius(1);
+    @include transition((color), 0.15s, ease);
+
+    &:hover {
+      color: color(text, primary);
+    }
+  }
+
+  // ---- Password checklist ----
+  &__checklist {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+    margin-top: -(space(2));
+  }
+
+  &__checklist-title {
+    @include text(caption, regular);
+    color: color(text, secondary);
+    margin: 0;
+  }
+
+  &__checklist-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+  }
+
+  &__checklist-item {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    @include text(caption, regular);
+
+    &--pass {
+      color: color(success, 600);
+    }
+
+    &--fail {
+      color: color(neutral, 400);
+    }
+  }
+
+  // ---- Actions ----
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: space(2);
+  }
+}

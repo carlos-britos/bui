@@ -1,0 +1,88 @@
+// ========================================
+// PAGE ORDERS
+// ========================================
+
+@use '../abstracts' as *;
+
+.page-orders {
+  padding: space(6);
+  display: flex;
+  flex-direction: column;
+  gap: space(5);
+  padding-bottom: space(24);
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+
+  @include respond-to(md) {
+    padding: space(8);
+    padding-bottom: space(24);
+  }
+
+  // List Card
+  &__list {
+    overflow: hidden;
+  }
+
+  // Table with min-width for proper display
+  &__table {
+    min-width: 1150px;
+  }
+
+  // Order number
+  &__order-number {
+    @include text(body2, semibold);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+  }
+
+  // Company name
+  &__company {
+    @include text(body2, regular);
+    color: color(text, primary);
+  }
+
+  // Location
+  &__location {
+    @include text(body2, regular);
+    color: color(text, secondary);
+  }
+
+  // Shipping type with icon
+  &__shipping {
+    display: inline-flex;
+    align-items: center;
+    gap: space(2);
+    @include text(body2, regular);
+    color: color(text, secondary);
+  }
+
+  // Date with icon
+  &__date {
+    display: inline-flex;
+    align-items: center;
+    gap: space(2);
+    @include text(body2, regular);
+    font-family: $fontfamily-highlight;
+    color: color(text, secondary);
+  }
+
+  // Price
+  &__price {
+    @include text(body1, semibold);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+    display: inline-flex;
+    align-items: center;
+    gap: space(2);
+    white-space: nowrap;
+  }
+
+  // Hover effects on clickable rows
+  .table__row--clickable:hover {
+    .page-orders__order-number {
+      color: color(primary, 700);
+    }
+  }
+
+}

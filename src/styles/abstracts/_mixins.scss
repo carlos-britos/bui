@@ -1,0 +1,101 @@
+// =============================================================================
+// MIXINS FOR DESIGN SYSTEM
+// =============================================================================
+
+@use 'variables' as *;
+@use 'functions' as *;
+
+// -----------------------------------------------------------------------------
+// Flexbox Helpers
+// -----------------------------------------------------------------------------
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// -----------------------------------------------------------------------------
+// Transition mixin
+// -----------------------------------------------------------------------------
+// Usage: @include transition(property, duration, timing-function);
+// Example: @include transition(color, 0.2s, ease-out);
+// Example with multiple properties: @include transition((opacity, transform), 0.15s, ease-out);
+@mixin transition($property, $duration: 0.3s, $timing-function: ease) {
+  transition: $property $duration $timing-function;
+}
+
+// -----------------------------------------------------------------------------
+// Focus ring mixin for accessibility
+// -----------------------------------------------------------------------------
+// Usage: @include focus-ring($color);
+// Example: @include focus-ring(#ff6000);
+@mixin focus-ring($color: #0074c2, $width: 2px, $offset: 2px) {
+  outline: $width solid $color;
+  outline-offset: $offset;
+}
+
+// -----------------------------------------------------------------------------
+// Responsive breakpoint mixins
+// -----------------------------------------------------------------------------
+// Media query helper
+// Ejemplo:
+// @include respond-to(tablet) { ... }
+@mixin respond-to($breakpoint) {
+  @if not map-has-key($breakpoints, $breakpoint) {
+    @error "⚠️ El breakpoint `#{$breakpoint}` no existe en el mapa $breakpoints.";
+  }
+
+  @media (min-width: map-get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+// Alias for backwards compatibility
+@mixin media-up($breakpoint) {
+  @include respond-to($breakpoint) {
+    @content;
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Typography mixin
+// -----------------------------------------------------------------------------
+// Applies responsive typography from design system automatically
+//
+// @param {String} $type - Typography variant (h1-h6, body1-2, caption, etc.)
+// @param {String} $weight [regular] - Font weight (regular, medium, semibold, bold)
+// @param {Boolean} $mobile-only [false] - Skip responsive scaling for desktop
+//
+// @example Basic usage
+//   .card-title {
+//     @include text(h3, semibold);
+//   }
+//
+// @example Mobile-only (no responsive scaling)
+//   .mobile-label {
+//     @include text(label, medium, $mobile-only: true);
+//   }
+@mixin text($type, $weight: regular, $mobile-only: false) {
+  // Validate typography type exists in design system
+  @if not map-has-key($typography, $type) {
+    @error "⚠️ Invalid typography type `#{$type}`. Valid types: #{map-keys($typography)}";
+  }
+
+  // Validate font weight exists in weights map
+  @if not map-has-key($font-weights, $weight) {
+    @error "⚠️ Invalid font weight `#{$weight}`. Valid weights: #{map-keys($font-weights)}";
+  }
+
+  // Apply base typography styles from mobile config
+  font-size: font($type, size, mobile);
+  line-height: font($type, line, mobile);
+  font-weight: map-get($font-weights, $weight);
+
+  // Apply responsive desktop scaling if not mobile-only
+  @if not $mobile-only {
+    @include respond-to(md) {
+      font-size: font($type, size, desktop);
+      line-height: font($type, line, desktop);
+    }
+  }
+}

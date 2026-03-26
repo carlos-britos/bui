@@ -1,0 +1,1182 @@
+// ========================================
+// PAGE ORDER DETAIL
+// ========================================
+
+@use '../abstracts' as *;
+@use '../compositions/sidebar' as sidebar;
+
+.order-detail {
+  padding: space(6);
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: space(4);
+  max-width: 1400px;
+  margin: 0 auto;
+  margin-top: space(-6); // Pull up to be flush with header
+  width: 100%;
+
+  @include respond-to(md) {
+    padding: space(6) space(8);
+    padding-top: 0;
+  }
+
+  // Extra bottom padding when fixed action bar is visible
+  &--has-actions {
+    padding-bottom: 80px;
+  }
+
+  // ---- Top row: Back + Status ----
+  &__top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(4);
+    flex-wrap: wrap;
+  }
+
+  &__top-right {
+    display: flex;
+    align-items: center;
+    gap: space(4);
+  }
+
+  // ---- Card body ----
+  &__body {
+    display: flex;
+    flex-direction: column;
+    padding: space(5) space(6);
+
+    // Collapsible sections sit flush — the border-top on each section is the visual separator
+    .collapsible-section:first-of-type {
+      border-top: none;
+    }
+  }
+
+  // ---- Header: Actions ----
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: space(4);
+    flex-wrap: wrap;
+  }
+
+  &__company-field {
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+  }
+
+  &__header-actions {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    flex-shrink: 0;
+  }
+
+  // ---- Labels ----
+  &__label {
+    @include text(caption, semibold);
+    color: color(text, primary);
+    text-transform: capitalize;
+  }
+
+  // ---- Readonly fields ----
+  &__readonly-field {
+    @include text(body2, regular);
+    color: color(text, primary);
+    padding: space(2) space(3);
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    background-color: color(white, default);
+
+    &--highlight {
+      background-color: color(neutral, 100);
+    }
+  }
+
+  // ---- Row layout ----
+  &__row {
+    display: flex;
+    gap: space(4);
+    flex-wrap: wrap;
+  }
+
+  // ---- Field ----
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+
+    &--half {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    &--date {
+      min-width: 280px;
+    }
+
+    &--delivery {
+      max-width: 320px;
+    }
+
+    &--self-end {
+      align-self: flex-end;
+    }
+  }
+
+  // ---- Date row ----
+  &__date-row {
+    display: flex;
+    align-items: flex-end;
+    gap: space(2);
+
+    .btn {
+      white-space: nowrap;
+    }
+
+    // Prevent error messages from shifting button alignment
+    .datepicker-field__error {
+      position: absolute;
+      top: 100%;
+    }
+
+    .datepicker-field {
+      position: relative;
+    }
+  }
+
+  // ---- Section ----
+  &__section {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+  }
+
+  &__section-title {
+    @include text(caption, semibold);
+    color: color(text, secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0;
+  }
+
+  // ---- Table section ----
+  &__table-section {
+    overflow-x: auto;
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+  }
+
+  &__table {
+    min-width: 800px;
+  }
+
+  // ---- Quantity cell (view mode) ----
+  &__quantity {
+    @include text(body2, regular);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    padding: space(1) space(2);
+    border: 1px solid color(borders, default);
+    border-radius: radius(1);
+    background-color: color(white, default);
+  }
+
+  // ---- Quantity stepper (edit mode) ----
+  &__qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    overflow: hidden;
+    width: 110px;
+    margin: 0 auto;
+  }
+
+  &__qty-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background-color: color(neutral, 50);
+    color: color(text, secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+    @include transition((background-color, color), 0.15s, ease);
+
+    &:hover:not(:disabled) {
+      background-color: color(neutral, 100);
+      color: color(text, primary);
+    }
+
+    &:active:not(:disabled) {
+      background-color: color(neutral, 200);
+    }
+
+    &:disabled {
+      color: color(neutral, 300);
+      cursor: not-allowed;
+    }
+  }
+
+  &__qty-input {
+    width: 46px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-left: 1px solid color(borders, default);
+    border-right: 1px solid color(borders, default);
+    text-align: center;
+    @include text(body2, medium);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+    background-color: color(white, default);
+
+    &:focus {
+      outline: none;
+      background-color: color(primary, 50);
+    }
+
+    // Hide spinner arrows
+    -moz-appearance: textfield;
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  // ---- Item cell ----
+  &__item-cell {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+  }
+
+  &__item-link {
+    @include text(body2, medium);
+    color: color(text, primary);
+    text-decoration: none;
+    @include transition(color, 0.15s, ease);
+
+    &:hover {
+      color: color(primary, 600);
+      text-decoration: underline;
+    }
+  }
+
+  &__item-tag {
+    @include text(overline, medium);
+    align-self: flex-start;
+    padding: 1px space(2);
+    border-radius: radius(250);
+    background-color: color(info, 50);
+    color: color(info, 700);
+    border: 1px solid color(info, 200);
+    white-space: nowrap;
+  }
+
+  &__item-stock-info {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+  }
+
+  // ---- Characteristic cell ----
+  &__characteristic {
+    @include text(caption, regular);
+    color: color(text, secondary);
+  }
+
+  // ---- Comment button ----
+  &__comment-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    padding: space(1) space(2);
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    background-color: color(white, default);
+    color: color(neutral, 400);
+    cursor: pointer;
+    @include text(caption, regular);
+    @include transition((color, border-color, background-color), 0.15s, ease);
+    max-width: 140px;
+
+    &:hover {
+      border-color: color(primary, 300);
+      color: color(primary, 600);
+      background-color: color(primary, 50);
+    }
+
+    &--has-comment {
+      color: color(text, secondary);
+      border-color: color(primary, 200);
+      background-color: color(primary, 50);
+
+      &:hover {
+        border-color: color(primary, 400);
+        background-color: color(primary, 100);
+      }
+    }
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  &__comment-preview {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__comment-placeholder {
+    @include text(caption, regular);
+    color: color(neutral, 400);
+  }
+
+  // ---- Comment textarea (modal) ----
+  &__comment-textarea {
+    width: 100%;
+    padding: space(3) space(4);
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    @include text(body2, regular);
+    font-family: $fontfamily-base;
+    color: color(text, primary);
+    background-color: color(white, default);
+    resize: vertical;
+    min-height: 100px;
+    @include transition(border-color, 0.15s, ease);
+
+    &::placeholder {
+      color: color(neutral, 400);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: color(primary, 400);
+    }
+  }
+
+  // ---- Stock warning ----
+  &__stock-warning {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    @include text(caption, medium);
+    color: color(warning, 700);
+
+    svg {
+      color: color(warning, 500);
+      flex-shrink: 0;
+    }
+  }
+
+  &__stock-warning-dynamic {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    @include text(caption, medium);
+    color: color(warning, 600);
+
+    svg {
+      color: color(warning, 500);
+      flex-shrink: 0;
+    }
+  }
+
+  // ---- Availability button ----
+  &__availability-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: space(1);
+    padding: space(1) space(2);
+    border: 1px solid color(primary, 300);
+    border-radius: radius(2);
+    background-color: color(primary, 50);
+    color: color(primary, 700);
+    @include text(caption, medium);
+    cursor: pointer;
+    @include transition((background-color, border-color), 0.15s, ease);
+    align-self: flex-start;
+
+    &:hover {
+      background-color: color(primary, 100);
+      border-color: color(primary, 400);
+    }
+
+    svg {
+      flex-shrink: 0;
+    }
+  }
+
+  // ---- Price cell ----
+  &__price {
+    @include text(body2, regular);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+    white-space: nowrap;
+
+    &--editable {
+      cursor: pointer;
+      padding: space(1) space(2);
+      border-radius: radius(2);
+      @include transition((background-color, color), 0.15s, ease);
+
+      &:hover {
+        background-color: color(primary, 50);
+        color: color(primary, 700);
+      }
+    }
+
+    &--custom {
+      color: color(text, primary);
+      font-weight: 600;
+      padding-inline: 0;
+    }
+  }
+
+  &__price-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  &__price-original {
+    @include text(caption, regular);
+    font-family: $fontfamily-highlight;
+    color: color(text, disabled);
+    text-decoration: line-through;
+  }
+
+  // ---- Price edit (admin inline) ----
+  &__price-edit {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    overflow: hidden;
+    width: 120px;
+    margin-left: auto;
+    @include transition(border-color, 0.15s, ease);
+
+    &:focus-within {
+      border-color: color(primary, 400);
+    }
+  }
+
+  &__price-edit-prefix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 space(2);
+    height: 32px;
+    background-color: color(neutral, 50);
+    color: color(text, secondary);
+    @include text(body2, medium);
+    font-family: $fontfamily-highlight;
+    border-right: 1px solid color(borders, default);
+    flex-shrink: 0;
+  }
+
+  &__price-edit-input {
+    width: 100%;
+    height: 32px;
+    padding: 0 space(2);
+    border: none;
+    text-align: right;
+    @include text(body2, medium);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+    background-color: color(white, default);
+
+    &:focus {
+      outline: none;
+      background-color: color(primary, 50);
+    }
+
+    // Hide spinner arrows
+    -moz-appearance: textfield;
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  // ---- Price modifier row ----
+  &__modifier-row {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+  }
+
+  &__modifier-label {
+    @include text(body2, regular);
+    color: color(text, primary);
+    white-space: nowrap;
+  }
+
+  &__modifier-input {
+    max-width: 80px;
+
+    .input-field__input {
+      text-align: center;
+      font-family: $fontfamily-highlight;
+    }
+  }
+
+  // ---- Percent input (modifier precio) ----
+  &__percent-input {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    overflow: hidden;
+    width: 90px;
+    @include transition(border-color, 0.15s, ease);
+
+    &:focus-within {
+      border-color: color(primary, 400);
+    }
+  }
+
+  &__percent-input-field {
+    width: 100%;
+    height: 32px;
+    padding: 0 space(2);
+    border: none;
+    text-align: right;
+    @include text(body2, medium);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+    background-color: color(white, default);
+
+    &:focus {
+      outline: none;
+    }
+
+    // Hide spinner arrows
+    -moz-appearance: textfield;
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  &__percent-input-suffix {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 space(2);
+    height: 32px;
+    background-color: color(neutral, 50);
+    color: color(text, secondary);
+    @include text(body2, medium);
+    font-family: $fontfamily-highlight;
+    border-left: 1px solid color(borders, default);
+    flex-shrink: 0;
+  }
+
+  // ---- Modifiers module (payment + price modifier + IVA) ----
+  &__modifiers {
+    display: flex;
+    align-items: center;
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    padding: space(4) 0;
+  }
+
+  &__modifiers-item {
+    display: flex;
+    align-items: center;
+    gap: space(3);
+    padding: 0 space(4);
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  &__modifiers-label {
+    @include text(caption, semibold);
+    color: color(text, secondary);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  &__modifiers-value {
+    @include text(body2, regular);
+    color: color(text, primary);
+    white-space: nowrap;
+  }
+
+  &__modifiers-divider {
+    width: 1px;
+    align-self: stretch;
+    background-color: color(borders, default);
+    flex-shrink: 0;
+  }
+
+  // ---- Horarios box ----
+  &__horarios-list {
+    margin: space(1) 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+
+    p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    strong {
+      font-weight: 500;
+    }
+  }
+
+  // ---- Bottom row: Horarios + Notas side by side ----
+  &__bottom-row {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+    align-items: stretch;
+
+    .order-detail__horarios,
+    .order-detail__notes-section {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .order-detail__notes-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .order-detail__notes {
+      flex: 1;
+    }
+
+    @include respond-to(md) {
+      flex-direction: row;
+    }
+  }
+
+  // ---- IVA note ----
+  &__iva-note {
+    @include text(caption, regular);
+    color: color(text, secondary);
+    margin: 0;
+  }
+
+  // ---- Totals ----
+  &__totals {
+    align-items: flex-end;
+  }
+
+  // ---- Notes section ----
+  &__notes-section {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+  }
+
+  &__notes {
+    @include text(body2, regular);
+    color: color(text, primary);
+    padding: space(3) space(4);
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    background-color: color(white, default);
+    resize: vertical;
+    min-height: 80px;
+    font-family: $fontfamily-base;
+    @include transition(border-color, 0.15s, ease);
+
+    &::placeholder {
+      color: color(neutral, 400);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: color(primary, 400);
+    }
+  }
+
+  // ---- Fixed bottom action bar ----
+  &__actions {
+    position: fixed;
+    bottom: 0;
+    left: sidebar.$sidebar-width;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: space(3);
+    padding: space(4) space(6);
+    background-color: color(white, default);
+    border-top: 1px solid color(borders, default);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06);
+    z-index: 100;
+    flex-wrap: wrap;
+    transition: left 0.3s ease;
+
+    .app-layout--sidebar-collapsed & {
+      left: sidebar.$sidebar-collapsed-width;
+    }
+  }
+
+  &__actions-right {
+    display: flex;
+    align-items: center;
+    gap: space(2);
+    margin-left: auto;
+  }
+
+  // ---- View mode values ----
+  &__view-value {
+    @include text(body2, regular);
+    color: color(text, primary);
+    padding: space(2) space(3);
+
+    &--clickable {
+      cursor: pointer;
+      border-radius: radius(2);
+      @include transition(background-color, 0.15s, ease);
+
+      &:hover {
+        background-color: color(neutral, 100);
+      }
+    }
+
+    &--empty {
+      color: color(neutral, 400);
+      font-style: italic;
+    }
+  }
+
+  // ---- Table header (products + add button) ----
+  &__table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: space(2);
+  }
+
+  // ---- Remove button in table ----
+  &__remove-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: color(text, tertiary);
+    cursor: pointer;
+    padding: space(1);
+    border-radius: radius(1);
+    @include transition(color, 0.15s, ease);
+
+    &:hover {
+      color: color(error, 500);
+    }
+  }
+
+  // ---- Switch toggle ----
+  &__switch {
+    display: inline-flex;
+    align-items: center;
+    gap: space(2);
+    cursor: pointer;
+    @include text(body2, regular);
+    color: color(text, primary);
+  }
+
+  &__switch-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  &__switch-slider {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 22px;
+    background-color: color(neutral, 300);
+    border-radius: 11px;
+    @include transition((background-color), 0.2s, ease);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      background-color: color(white, default);
+      border-radius: 50%;
+      @include transition(transform, 0.2s, ease);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .order-detail__switch-input:checked + & {
+      background-color: color(primary, 600);
+
+      &::after {
+        transform: translateX(18px);
+      }
+    }
+
+    .order-detail__switch-input:focus-visible + & {
+      box-shadow: 0 0 0 2px color(primary, 100);
+    }
+  }
+
+  &__switch-text {
+    @include text(body2, regular);
+    color: color(text, primary);
+    min-width: 20px;
+  }
+
+  // ---- Modal form (legacy) ----
+  &__modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: space(4);
+  }
+
+  &__custom-prices-alert {
+    .alert__content {
+      display: flex;
+      align-items: center;
+      gap: space(3);
+    }
+
+    .btn {
+      flex-shrink: 0;
+      margin-left: auto;
+      color: color(warning, 700);
+      border-color: color(warning, 400);
+
+      &:hover {
+        background-color: color(warning, 100);
+        border-color: color(warning, 500);
+      }
+
+      svg {
+        color: color(warning, 700);
+      }
+    }
+  }
+
+  &__custom-prices-text {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+    flex: 1;
+    min-width: 0;
+  }
+
+  // ---- Validation checklist (QW-7) ----
+  &__validation-list {
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+  }
+
+  &__validation-item {
+    display: flex;
+    align-items: flex-start;
+    gap: space(2);
+    padding: space(2) space(3);
+    border-radius: radius(2);
+
+    &--warning {
+      background-color: color(warning, 50);
+    }
+
+    &--error {
+      background-color: color(error, 50);
+    }
+  }
+
+  &__validation-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+
+    &--warning {
+      color: color(warning, 500);
+    }
+
+    &--error {
+      color: color(error, 500);
+    }
+  }
+
+  &__validation-text {
+    @include text(body2, regular);
+    color: color(text, primary);
+
+    strong {
+      font-weight: 600;
+    }
+  }
+}
+
+// ========================================
+// ADD PRODUCT MODAL
+// ========================================
+
+.add-product-modal {
+
+  // ---- Body override ----
+  &__body {
+    padding: 0 !important;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden !important;
+  }
+
+  // ---- Filter section ----
+  &__filter {
+    padding: space(4) space(6);
+    border-bottom: 1px solid color(borders, light);
+    display: flex;
+    flex-direction: column;
+    gap: space(2);
+    flex-shrink: 0;
+  }
+
+  &__filter-label {
+    @include text(caption, semibold);
+    color: color(primary, 700);
+  }
+
+  &__filter-row {
+    display: flex;
+    gap: space(3);
+
+    > :first-child {
+      flex: 1;
+      min-width: 0;
+    }
+
+    > :last-child {
+      width: 220px;
+      flex-shrink: 0;
+    }
+  }
+
+  // ---- Table wrapper (scrollable) ----
+  &__table-wrap {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    max-height: 400px;
+  }
+
+  &__table {
+    .table__td {
+      vertical-align: middle;
+    }
+  }
+
+  // ---- Thumbnail ----
+  &__thumb {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    border-radius: radius(2);
+    display: block;
+    margin: 0 auto;
+  }
+
+  // ---- Product link ----
+  &__product-link {
+    @include text(body2, medium);
+    color: color(text, primary);
+    text-decoration: none;
+    @include transition(color, 0.15s, ease);
+
+    &:hover {
+      color: color(text, secondary);
+      text-decoration: underline;
+    }
+  }
+
+  // ---- Product cell with tag ----
+  &__product-cell {
+    display: flex;
+    flex-direction: column;
+    gap: space(1);
+  }
+
+  &__tag {
+    @include text(overline, medium);
+    align-self: flex-start;
+    padding: 1px space(2);
+    border-radius: radius(250);
+    background-color: color(info, 50);
+    color: color(info, 700);
+    border: 1px solid color(info, 200);
+    white-space: nowrap;
+  }
+
+  // ---- No characteristic placeholder ----
+  &__no-char {
+    @include text(body2, regular);
+    color: color(neutral, 400);
+    text-align: center;
+    display: block;
+  }
+
+  // ---- Single characteristic (auto-selected) ----
+  &__single-char {
+    @include text(body2, regular);
+    color: color(text, primary);
+    text-align: center;
+    display: block;
+  }
+
+  // ---- Quantity stepper ----
+  &__qty-stepper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    border: 1px solid color(borders, default);
+    border-radius: radius(2);
+    overflow: hidden;
+    width: 110px;
+    margin: 0 auto;
+
+    &--disabled {
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    &--warning {
+      border-color: color(warning, 400);
+    }
+  }
+
+  &__stock-hint {
+    @include text(caption, regular);
+    color: color(warning, 600);
+    text-align: center;
+    display: block;
+    margin-top: space(1);
+  }
+
+  &__qty-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background-color: color(neutral, 50);
+    color: color(text, secondary);
+    cursor: pointer;
+    flex-shrink: 0;
+    @include transition((background-color, color), 0.15s, ease);
+
+    &:hover:not(:disabled) {
+      background-color: color(neutral, 100);
+      color: color(text, primary);
+    }
+
+    &:active:not(:disabled) {
+      background-color: color(neutral, 200);
+    }
+
+    &:disabled {
+      color: color(neutral, 300);
+      cursor: not-allowed;
+    }
+  }
+
+  &__qty-input {
+    width: 46px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    border-left: 1px solid color(borders, default);
+    border-right: 1px solid color(borders, default);
+    text-align: center;
+    @include text(body2, medium);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+    background-color: color(white, default);
+
+    &:focus {
+      outline: none;
+      background-color: color(primary, 50);
+    }
+
+    &:disabled {
+      background-color: color(neutral, 50);
+      color: color(text, disabled);
+    }
+
+    // Hide spinner arrows
+    -moz-appearance: textfield;
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
+  // ---- Price cell (QW-6) ----
+  &__price-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  &__price {
+    @include text(body2, medium);
+    font-family: $fontfamily-highlight;
+    color: color(text, primary);
+    white-space: nowrap;
+  }
+
+  &__price-label {
+    @include text(caption, regular);
+    color: color(neutral, 400);
+    white-space: nowrap;
+  }
+
+  // ---- Empty state ----
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: space(3);
+    padding: space(10) space(6);
+    color: color(neutral, 400);
+    @include text(body2, regular);
+
+    svg {
+      color: color(neutral, 300);
+    }
+  }
+}
